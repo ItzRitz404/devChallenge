@@ -1,12 +1,14 @@
+// clears task details after task is displayed
 function clearTaskDetails () {
     document.getElementById("task-details").innerHTML = "";
 }
 
+// clears the error or succesfful message
 function clearMessage () {
     document.getElementById("message").innerHTML = "";
 }
 
-
+// reset sll input fields after succeffully submintting a task
 function clearTask () {
     document.getElementById("title").value = "";
     document.getElementById("description").value = "";
@@ -15,6 +17,7 @@ function clearTask () {
 }
 
 function createTaskFunction() {
+    // collect the values from the UI
     var title = document.getElementById("title").value;
     var description = document.getElementById("description").value;
     var status = document.getElementById("status").value;
@@ -22,6 +25,7 @@ function createTaskFunction() {
 
     clearMessage();
 
+    // creatinga JSON object to send to the backend
     var data = {
         title: title,
         description: description,
@@ -29,6 +33,7 @@ function createTaskFunction() {
         due_datetime: due_datetime
     }
 
+    // sends a POST request to the API
     fetch("http://127.0.0.1:5000/api/createtask", {
         method: "POST",
         headers: {
@@ -37,6 +42,7 @@ function createTaskFunction() {
         body: JSON.stringify(data)
     })
 
+    // converts the response to json
     .then(function(response) {
         return response.json().then(function(data) {
             return {
@@ -47,9 +53,11 @@ function createTaskFunction() {
     })
 
     .then(function(result) {
+        // if previous steps are successful it will retrieve the task
         if (result.ok) {
             var task = result.data.task;
-    
+            
+            // HTML for shwing confirmation and task details
             var text = `
                 <h3>${result.data.message}</h3>
                 <p><strong>Title:</strong> ${task.title}</p>
@@ -65,6 +73,7 @@ function createTaskFunction() {
             document.getElementById("message").textContent = result.data.error;
         }
     })
+    // handles unexpected errors
     .catch(function(error) {
         switch(true) {
             case (!title):
