@@ -16,8 +16,14 @@ This creates a new task and sends it to the postgres database
 
 ## Field requirements
 `title` - Required, Cannot be empty
+
+
 `description` - This is optional
+
+
 `status` - Required, must be "Pending", "In Progress" or "Completed"
+
+
 `due_datetime` - Required, cannot be empty
 
 ## Successful task creation 201
